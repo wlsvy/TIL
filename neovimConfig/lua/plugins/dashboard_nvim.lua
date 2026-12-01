@@ -3,11 +3,12 @@ return {
     'nvimdev/dashboard-nvim',
     event = 'VimEnter',
     config = function()
+        local WEATHER_PLACEHOLDER = '날씨 불러오는 중...'
         require('dashboard').setup {
 
             theme = 'hyper',    -- theme is doom and hyper default is hyper
             config = { -- config used for theme
-                week_header = { enable = true, },
+                week_header = { enable = true, append = { '', WEATHER_PLACEHOLDER } },
                 shortcut = {
                     {
                         desc = '󰊳 Update', group = '@property', action = 'Lazy update', key = 'u' 
@@ -48,8 +49,10 @@ return {
                     cwd_only = false -- 현재 디렉터리가 아닌, nvim 전체의 최근 파일을 보여줌
                 },
 
-            },       
+            },
         }
+
+        require('config.weather').fill(WEATHER_PLACEHOLDER)
     end,
     dependencies = { {'nvim-tree/nvim-web-devicons'}}
 }
