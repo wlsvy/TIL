@@ -197,6 +197,12 @@ return {
                     desc = ":MarblesMenu<CR>"
                 },
 
+                remove_asterisks_in_selection = {
+                    macro = ":'<,'>s/\\%V\\*//g<CR>",
+                    mode = {'v'},
+                    desc = ":'<,'>s/\\%V\\*//g<CR> 선택 범위의 '*' 글자를 전부 지운다."
+                },
+
                 put_horizontal_ellipsis = {
                     macro = "i<C-v>u2026<ESC>",
                     mode = {'n'},
