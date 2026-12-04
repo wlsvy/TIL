@@ -34,6 +34,18 @@ function append_text_to_clipboard_for_aiprompt(text)
     vim.notify("✅ 클립보드가 수정되었습니다.".."\n"..newText)
 end
 
+function remove_asterisks_in_visual_range()
+    local first = vim.fn.line("'<")
+    local last = vim.fn.line("'>")
+    local lines = vim.api.nvim_buf_get_lines(0, first - 1, last, false)
+
+    for i, line in ipairs(lines) do
+        lines[i] = line:gsub("%*", "")
+    end
+
+    vim.api.nvim_buf_set_lines(0, first - 1, last, false, lines)
+end
+
 -- [jesseleitenvim-macroni 🤌 Save your macros for future use](https://github.com/jesseleite/nvim-macroni)
 return {
     'jesseleite/nvim-macroni',
@@ -198,9 +210,9 @@ return {
                 },
 
                 remove_asterisks_in_selection = {
-                    macro = ":'<,'>s/\\%V\\*//g<CR>",
+                    macro = "<Esc>:lua remove_asterisks_in_visual_range()<CR>",
                     mode = {'v'},
-                    desc = ":'<,'>s/\\%V\\*//g<CR> 선택 범위의 '*' 글자를 전부 지운다."
+                    desc = "<Esc>:lua remove_asterisks_in_visual_range()<CR> 선택 범위의 '*' 글자를 전부 지운다."
                 },
 
                 put_horizontal_ellipsis = {
