@@ -11,6 +11,7 @@ return {
     keys = {
         { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "Neo-tree toggle" },
         { "<leader>E", "<cmd>Neotree reveal<CR>", desc = "Neo-tree reveal current file" },
+        { "<leader>b", "<cmd>Neotree buffers left toggle<CR>", desc = "Neo-tree buffers (vertical tabs)" },
     },
     opts = {},
 }
