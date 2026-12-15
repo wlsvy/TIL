@@ -1490,17 +1490,43 @@ git 커밋 히스토리를 탐색하고, 특정 커밋이나 범위의 diff를 �
 
 | 명령어 | 설명 |
 | --- | --- |
-| `:DiffviewOpen` | 작업 트리의 변경 사항(index 대비)을 표시합니다. |
-| `:DiffviewOpen HEAD~2` | 지정한 커밋과 작업 트리를 비교합니다. |
-| `:DiffviewOpen <a>..<b>` | 두 커밋 사이의 diff를 표시합니다. |
-| `:DiffviewOpen origin/main...HEAD` | merge-base 기준으로 현재 브랜치에서 바뀐 내용만 표시합니다. PR 리뷰에 유용합니다. |
-| `:DiffviewOpen <commit>^!` | 해당 커밋 하나의 변경 내용만 표시합니다. |
+| `:DiffviewOpen [git-rev]` | diff를 엽니다. 비교 대상은 아래 [범위별로 열기](#범위별로-열기)를 참고합니다. |
 | `:DiffviewFileHistory` | 저장소 전체 커밋 히스토리를 표시합니다. |
 | `:DiffviewFileHistory %` | 현재 파일의 커밋 히스토리만 표시합니다. |
 | `:'<,'>DiffviewFileHistory` | 비주얼 모드로 선택한 줄 범위의 히스토리를 표시합니다. |
 | `:DiffviewClose` | diffview 탭을 닫습니다. |
 | `:DiffviewToggleFiles` / `:DiffviewFocusFiles` | 파일 패널을 열고 닫거나 포커스합니다. |
 | `:DiffviewRefresh` | 변경 사항을 다시 읽습니다. |
+
+## **범위별로 열기**
+
+`:DiffviewOpen`에 넘기는 rev로 비교 대상을 정합니다. 왼쪽이 이전, 오른쪽이 이후입니다. 커밋 자리에는 해시, 브랜치 이름(`feature/foo`), `HEAD~n`을 모두 쓸 수 있으므로 현재 브랜치가 아닌 커밋도 같은 방법으로 엽니다.
+
+| 보고 싶은 것 | 명령어 | 설명 |
+| --- | --- | --- |
+| 로컬 변경 | `:DiffviewOpen` | 파일 패널에 Changes(index ↔ 작업 트리)와 Staged changes(HEAD ↔ index)가 나뉘어 표시됩니다. stage / unstage는 이 화면에서만 됩니다. |
+| stage한 변경만 | `:DiffviewOpen --staged` | HEAD와 index를 비교합니다. |
+| HEAD 이후 로컬 변경 전체 | `:DiffviewOpen HEAD` | stage 여부와 상관없이 HEAD와 작업 트리를 비교합니다. |
+| HEAD 커밋 | `:DiffviewOpen HEAD^!` | 마지막 커밋 하나의 변경 내용입니다. `HEAD~1..HEAD`와 같습니다. |
+| 특정 커밋 1개 | `:DiffviewOpen <commit>^!` | 해당 커밋 하나의 변경 내용입니다. `<commit>~1..<commit>`과 같습니다. |
+| 연속된 커밋 n개 | `:DiffviewOpen <oldest>~1..<newest>` | `<oldest>`부터 `<newest>`까지의 변경을 합쳐 표시합니다. 최근 n개는 `HEAD~n..HEAD`입니다. |
+| 두 커밋 사이 | `:DiffviewOpen <a>..<b>` | `<a>` 이후 `<b>`까지의 변경입니다(`<a>` 자체의 변경은 빠집니다). |
+| 커밋 ↔ 작업 트리 | `:DiffviewOpen HEAD~2` | 지정한 커밋과 현재 작업 트리를 비교합니다. |
+| 브랜치 변경분 | `:DiffviewOpen origin/main...HEAD` | merge-base 기준으로 현재 브랜치에서 바뀐 내용만 표시합니다. PR 리뷰에 유용합니다. |
+
+## **미리 로드 (`:DiffviewPreload`)**
+
+개인 설정(`nvim/lua/plugins/DiffView.lua`)에서 추가한 명령어입니다. diffview는 파일을 열 때마다 git(`git show`, 바이너리 판별용 `git grep`)을 호출하므로 저장소가 크면 파일 전환이 느립니다. 한 번 만든 버퍼는 탭을 닫을 때까지 재사용하므로, 미리 만들어 두면 이후 파일 전환에 git 호출이 없습니다.
+
+| 명령어 | 설명 |
+| --- | --- |
+| `:DiffviewPreload` | 현재 diffview의 모든 파일 diff를 메모리에 올립니다. |
+| `:'<,'>DiffviewPreload` | 파일 패널에서 비주얼 모드로 선택한 파일만 올립니다. |
+
+- 위 [범위별로 열기](#범위별로-열기)의 명령어로 diffview를 연 뒤 실행합니다. 다른 브랜치의 커밋도 같습니다.
+- git 호출은 최대 8개씩 백그라운드로 실행되므로 로드하는 동안에도 diff를 볼 수 있습니다. 끝나면 파일 수와 걸린 시간을 알림으로 표시합니다.
+- 작업 트리 쪽 파일은 git 없이 디스크에서 읽으므로 대상에서 뺍니다.
+- `:DiffviewFileHistory` 화면에서는 동작하지 않습니다. 히스토리 패널에서 `<C-A-d>`로 커밋을 `:DiffviewOpen`으로 연 뒤 실행합니다.
 
 ## **공통 단축키**
 
