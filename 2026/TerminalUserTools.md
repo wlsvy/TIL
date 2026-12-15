@@ -1570,3 +1570,7 @@ git 커밋 히스토리를 탐색하고, 특정 커밋이나 범위의 diff를 �
 | `<leader>co` / `<leader>ct` | OURS / THEIRS 쪽을 선택합니다. |
 | `<leader>cb` / `<leader>ca` | BASE / 전부를 선택합니다. |
 | `dx` | 충돌 영역을 삭제합니다. |
+
+# GitLocalChanges (개인 설정)
+
+`:GitLocalChanges` — 로컬 변경(Staged changes / Changes)을 새 탭에서 diff로 봅니다. 설정은 `nvim/lua/git_local_changes.lua`에 있습니다.
