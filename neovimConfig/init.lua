@@ -50,6 +50,12 @@ vim.api.nvim_set_keymap('n', '<leader>p', '"+p', { noremap = true, silent = true
 vim.api.nvim_set_keymap('v', '<leader>y', '"+y', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('v', '<leader>p', '"+p', { noremap = true, silent = true })
 
+-- 창 크기 조절: Ctrl + 방향키 (Windows Terminal의 Alt+Shift+방향키와 겹치지 않음)
+vim.keymap.set('n', '<C-Up>', '<C-w>+', { silent = true })
+vim.keymap.set('n', '<C-Down>', '<C-w>-', { silent = true })
+vim.keymap.set('n', '<C-Left>', '<C-w><', { silent = true })
+vim.keymap.set('n', '<C-Right>', '<C-w>>', { silent = true })
+
 -- terminal
 vim.api.nvim_set_keymap('t', '<ESC>', "<C-\\><C-n>", { noremap = true, silent = true }) 
 
