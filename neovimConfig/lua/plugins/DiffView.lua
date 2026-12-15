@@ -108,6 +108,14 @@ return {
     async_stage()
     vim.api.nvim_create_user_command("DiffviewPreload", preload, { range = true })
 
+    -- 파일 로드(git show)를 기다리는 사이 창이 닫히면, diffview가 죽은 창 id로 sync_scroll을 불러 에러가 난다.
+    -- 레이아웃의 창이 모두 살아 있을 때만 실행한다.
+    local Layout = require("diffview.scene.layout").Layout
+    local sync_scroll = Layout.sync_scroll
+    function Layout:sync_scroll()
+      if self:is_valid() then return sync_scroll(self) end
+    end
+
     -- 수정된 줄(DiffChange)·바뀐 글자(DiffText) 파란색을 진하게. 컬러스킴이 바뀌면 초기화되므로 다시 적용한다.
     -- ponytail: 밝은 배경 전용 색. 어두운 테마를 쓰게 되면 dark용 색을 따로 둔다.
     local function diff_colors()

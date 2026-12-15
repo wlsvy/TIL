@@ -109,6 +109,8 @@ require("lazy").setup({
 
 })
 
+require("git_local_changes")
+
 local is_windows = vim.loop.os_uname().sysname == "Windows_NT"
 local is_macos = vim.fn.has("macunix") == 1
 
